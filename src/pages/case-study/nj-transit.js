@@ -13,7 +13,7 @@ import Slider from "@/components/slider";
 import MobileSlider from "@/components/mobile-slider";
 import Title from "@/components/title";
 import Stats from "@/components/stats";
-import Takeaway from "@/components/takeaway";
+import Takeaway from "@/components/Takeaway";
 import AutoScrollNavigator from "@/components/auto-scoll-navigator";
 import Footer from "@/components/footer";
 import CaseStudyFooter from "@/components/case-study-footer";

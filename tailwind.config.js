@@ -50,6 +50,9 @@ module.exports = {
         "component-library": "#0084D1",
         bgWhite: "#fcfcfc",
         "adp-blue": "#010036",
+        "nj-transit-blue": "#04529C",
+        "nj-transit-magenta": "#BC228C",
+        "nj-transit-orange": "#F4823C",
       },
       keyframes: {
         fadeInUp: {

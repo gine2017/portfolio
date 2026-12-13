@@ -1,4 +1,5 @@
 import { darkerGrotesqueTitle, interBody } from "@/utils";
+
 export default function Stats({ statsArray = [], color = "text-purple" }) {
   return (
     <div className="flex gap-y-8 justify-center mx-auto flex-wrap md:gap-x-20">
@@ -9,7 +10,8 @@ export default function Stats({ statsArray = [], color = "text-purple" }) {
               <p
                 className={` text-center ${color} ${darkerGrotesqueTitle.className} text-5xl`}
               >
-                {item.number}%
+                {item.number}
+                {item.suffix ?? "%"}
               </p>
               <p className={` text-center text-xl ${interBody.className}`}>
                 {item.text}

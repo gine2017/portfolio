@@ -13,6 +13,7 @@ import Slider from "@/components/slider";
 import MobileSlider from "@/components/mobile-slider";
 import Title from "@/components/title";
 import Stats from "@/components/stats";
+import Takeaway from "@/components/takeaway";
 import AutoScrollNavigator from "@/components/auto-scoll-navigator";
 import Footer from "@/components/footer";
 import CaseStudyFooter from "@/components/case-study-footer";
@@ -26,27 +27,73 @@ import {
   solutionInActionStyles,
 } from "@/utils";
 
-/* ================================================================== */
-/*  IMAGES: the only thing left to fill in.                            */
-/*  Import each file, then swap `null` for the import.                 */
-/* ================================================================== */
 import njtransittrain from "../../../assets/capstone/nj-transit/nj-transit-train.jpg";
+
+// mid-fi images
+import midfi1 from "../../../assets/capstone/nj-transit/mid-fi/mid-fi-1.png";
+import midfi2 from "../../../assets/capstone/nj-transit/mid-fi/mid-fi-2.png";
+import midfi3 from "../../../assets/capstone/nj-transit/mid-fi/mid-fi-3.png";
+import midfi4 from "../../../assets/capstone/nj-transit/mid-fi/mid-fi-4.png";
+import midfi5 from "../../../assets/capstone/nj-transit/mid-fi/mid-fi-5.png";
+import midfi6 from "../../../assets/capstone/nj-transit/mid-fi/mid-fi-6.png";
+import midfi7 from "../../../assets/capstone/nj-transit/mid-fi/mid-fi-7.png";
+import midfi8 from "../../../assets/capstone/nj-transit/mid-fi/mid-fi-8.png";
+import midfi9 from "../../../assets/capstone/nj-transit/mid-fi/mid-fi-9.png";
+import midfi10 from "../../../assets/capstone/nj-transit/mid-fi/mid-fi-10.png";
+
+// paper prototypes
+import paper1 from "../../../assets/capstone/nj-transit/paper/paper-1.jpg";
+import paper2 from "../../../assets/capstone/nj-transit/paper/paper-2.jpg";
+import paper3 from "../../../assets/capstone/nj-transit/paper/paper-3.jpg";
+import paper4 from "../../../assets/capstone/nj-transit/paper/paper-4.jpg";
+import paper5 from "../../../assets/capstone/nj-transit/paper/paper-5.jpg";
+import paper6 from "../../../assets/capstone/nj-transit/paper/paper-6.jpg";
+import paper7 from "../../../assets/capstone/nj-transit/paper/paper-7.jpg";
+
+// research figures
+import cardSortMatrix from "../../../assets/capstone/nj-transit/card-sort-matrix.png";
+import treeTestElevator from "../../../assets/capstone/nj-transit/tree-test-elevator.png";
+import proposedSiteMap from "../../../assets/capstone/nj-transit/proposed-site-map.png";
 
 const IMG = {
   // Solution in Action
-  searchToTicket: null, // suggested routes + checkout
-  navigation: null, // new nav bar / landing page
-  infoWhereRidersLook: null, // Status page with Stations & Stops, or Access Link card
+  searchToTicket: midfi2, // suggested routes
+  navigation: midfi7, // home page
+  infoWhereRidersLook: midfi6, // status
   // Research
-  cardSortMatrix: null, // card sort report p.5 (similarity matrix by cluster)
-  treeTestElevator: null, // tree test report p.12 (T8) or p.3 (key metrics)
+  cardSortMatrix: cardSortMatrix,
+  treeTestElevator: treeTestElevator,
   // Ideate / Design
-  siteMap: null, // proposed site map
-  midFiFlow: null, // suggested routes + checkout screens
+  siteMap: proposedSiteMap,
+  midFiFlow: midfi1, // checkout
 };
-const MID_FI_SCREENS = []; // Outcome gallery
-const PAPER_PROTOTYPE = []; // Paper prototype slider
-const FIGMA_PROTOTYPE_URL = ""; // link renders once set
+
+// Outcome gallery: follows a rider from home → routes → checkout → status
+const MID_FI_SCREENS = [
+  midfi7,
+  midfi2,
+  midfi1,
+  midfi6,
+  midfi3,
+  midfi4,
+  midfi5,
+  midfi8,
+  midfi9,
+  midfi10,
+];
+const PAPER_PROTOTYPE = [
+  paper1,
+  paper2,
+  paper3,
+  paper4,
+  paper5,
+  paper6,
+  paper7,
+];
+
+// Figma: Share → Embed, then copy only the value inside src="..." here
+const FIGMA_EMBED_SRC =
+  "https://embed.figma.com/proto/XXyMhZph6Q4tM2HGCXzwFC/IAID-26--Low-Fi-Design-NJ-Transit?node-id=277-410&scaling=scale-down&content-scaling=fixed&page-id=223%3A30&starting-point-node-id=277%3A410&show-proto-sidebar=0&hide-ui=1&embed-host=share";
 
 /* ------------------------------------------------------------------ */
 /*  Color system: one NJ Transit color per phase                       */
@@ -78,21 +125,21 @@ const PROCESS = [
     id: "research",
     color: "blue",
     icon: faBookBookmark,
-    steps: "Usability Testing · Card Sort · Tree Test",
+    steps: ["Usability Testing", "Card Sort", "Tree Test"],
   },
   {
     name: "Ideate",
     id: "ideate",
     color: "magenta",
     icon: faLightbulb,
-    steps: "Site Map · Paper Prototype",
+    steps: ["Site Map", "Paper Prototype"],
   },
   {
     name: "Design",
     id: "design",
     color: "orange",
     icon: faPenToSquare,
-    steps: "Mid-Fidelity Prototype",
+    steps: ["Mid-Fidelity Prototype"],
   },
 ];
 
@@ -335,21 +382,9 @@ function DataTable({ headers, rows, color = "blue" }) {
   );
 }
 
-function Takeaway({ color = "blue", children }) {
-  const t = THEME[color];
-  return (
-    <div className={`border-l-4 ${t.border} ${t.soft} p-6 rounded-r-lg`}>
-      <p className={`${interBold.className} ${t.text} text-xl mb-2`}>
-        What this changed
-      </p>
-      <div className={body}>{children}</div>
-    </div>
-  );
-}
-
 function ProcessIcons() {
   return (
-    <div className="flex flex-col gap-y-4 md:flex-row justify-evenly">
+    <div className="flex flex-col gap-y-8 md:flex-row md:items-start justify-evenly">
       {PROCESS.map(({ name, id, color, icon, steps }) => (
         <a key={id} href={`#${id}`} className="flex flex-col items-center">
           <FontAwesomeIcon icon={icon} size="4x" color={THEME[color].hex} />
@@ -358,7 +393,13 @@ function ProcessIcons() {
           >
             {name}
           </p>
-          <p className={`${interBody.className} text-center`}>{steps}</p>
+          <ul
+            className={`${interBody.className} flex flex-col items-center gap-y-1 mt-2`}
+          >
+            {steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ul>
         </a>
       ))}
     </div>
@@ -476,6 +517,12 @@ export default function NJTransit() {
             <p className={body}>
               {`What you're seeing: the new home page and navigation, suggested routes, checkout, and the redesigned Status, Trip Planning and Accessibility pages.`}
             </p>
+            <a
+              href="#prototype"
+              className={`${body} ${THEME.orange.text} ${interBold.className} underline underline-offset-4 self-start`}
+            >
+              Try the interactive prototype, from planning a trip to checkout ↓
+            </a>
             <p
               className={`${interBody.className} italic text-md text-center pt-4`}
             >
@@ -690,10 +737,17 @@ export default function NJTransit() {
                 color="text-nj-transit-blue"
               />
             </div>
-            <Takeaway color="blue">
-              The problem was <Hl>structural</Hl>, not visual. That pointed us
-              to card sorting and tree testing before designing any screens.
-            </Takeaway>
+            <Takeaway
+              items={[
+                {
+                  label: "The problem was structural, not visual.",
+                  text: "That pointed us to card sorting and tree testing before designing any screens.",
+                },
+              ]}
+              textColor="text-nj-transit-blue"
+              borderColor="border-nj-transit-blue"
+              bgColor="bg-nj-transit-blue/10"
+            />
 
             <SubTitle color="blue">Open Card Sort</SubTitle>
             <p className={body}>
@@ -730,11 +784,18 @@ export default function NJTransit() {
               number={4}
               caption="Similarity matrix grouped by cluster. Dark blocks are groups riders agreed on."
             />
-            <Takeaway color="blue">
-              Riders agreed on <Hl>what belongs together</Hl>, not{" "}
-              <Hl>what to call it</Hl>, so labels became our main fix. Access
-              Link and Services had no stable home.
-            </Takeaway>
+            <Takeaway
+              items={[
+                {
+                  label:
+                    "Riders agreed on what belongs together, not what to call it,",
+                  text: "so labels became our main fix. Access Link and Services had no stable home.",
+                },
+              ]}
+              textColor="text-nj-transit-blue"
+              borderColor="border-nj-transit-blue"
+              bgColor="bg-nj-transit-blue/10"
+            />
 
             <SubTitle color="blue">Tree Test</SubTitle>
             <p className={body}>
@@ -772,22 +833,25 @@ export default function NJTransit() {
               number={5}
               caption="Elevator Status, the best task: riders found it through two different branches."
             />
-            <Takeaway color="blue">
-              <ul className="list-disc ml-8 flex flex-col gap-y-2">
-                <li>
-                  <Hl>Trip Planner is a false attractor:</Hl> 21% of first
-                  clicks, mostly on tasks it couldn’t answer.
-                </li>
-                <li>
-                  <Hl>Similar labels cause dead ends:</Hl> “Station information”
-                  vs. “Transit Information.”
-                </li>
-                <li>
-                  <Hl>Two locations work:</Hl> Elevator Status hit 93%, a
-                  pattern we reused for Access Link.
-                </li>
-              </ul>
-            </Takeaway>
+            <Takeaway
+              items={[
+                {
+                  label: "Trip Planner is a false attractor:",
+                  text: "21% of first clicks, mostly on tasks it couldn’t answer.",
+                },
+                {
+                  label: "Similar labels cause dead ends:",
+                  text: "“Station information” vs. “Transit Information.”",
+                },
+                {
+                  label: "Two locations work:",
+                  text: "Elevator Status hit 93%, a pattern we reused for Access Link.",
+                },
+              ]}
+              textColor="text-nj-transit-blue"
+              borderColor="border-nj-transit-blue"
+              bgColor="bg-nj-transit-blue/10"
+            />
 
             <SubTitle color="blue">Connecting the Two Studies</SubTitle>
             <DataTable
@@ -851,22 +915,25 @@ export default function NJTransit() {
             <div className={statsWrap}>
               <Stats statsArray={PAPER_STATS} color="text-nj-transit-magenta" />
             </div>
-            <Takeaway color="magenta">
-              <ul className="list-disc ml-8 flex flex-col gap-y-2">
-                <li>
-                  <Hl color="magenta">Biggest win:</Hl> a plain name for Access
-                  Link took it from 40% to 5 of 5.
-                </li>
-                <li>
-                  <Hl color="magenta">Moved stations to Status</Hl>, where
-                  riders looked first.
-                </li>
-                <li>
-                  <Hl color="magenta">Still broken:</Hl> shelters, Status as a
-                  dead end, an unused home-page planner.
-                </li>
-              </ul>
-            </Takeaway>
+            <Takeaway
+              items={[
+                {
+                  label: "Biggest win:",
+                  text: "a plain name for Access Link took it from 40% to 5 of 5.",
+                },
+                {
+                  label: "Moved stations to Status",
+                  text: ", where riders looked first.",
+                },
+                {
+                  label: "Still broken:",
+                  text: "shelters, Status as a dead end, an unused home-page planner.",
+                },
+              ]}
+              textColor="text-nj-transit-magenta"
+              borderColor="border-nj-transit-magenta"
+              bgColor="bg-nj-transit-magenta/10"
+            />
           </div>
 
           {/* ============ DESIGN (orange) ============ */}
@@ -899,27 +966,27 @@ export default function NJTransit() {
             </TableCaption>
             <Figure
               src={IMG.midFiFlow}
-              alt="Suggested routes and checkout screens"
+              alt="On-site checkout screen"
               number={7}
-              caption="Suggested routes lead to checkout, carrying the rider’s route with them."
+              caption="On-site checkout keeps the rider’s chosen route, so they never re-enter their trip."
               credit="Created by the team"
             />
-            <Takeaway color="orange">
-              <ul className="list-disc ml-8 flex flex-col gap-y-2">
-                <li>
-                  <Hl color="orange">No more dead ends:</Hl> Status is now a
-                  full landing page.
-                </li>
-                <li>
-                  <Hl color="orange">Shelters have a home</Hl> in Stations &
-                  Stops.
-                </li>
-                <li>
-                  <Hl color="orange">The route finder comes first</Hl> on Home
-                  and Trip Planning.
-                </li>
-              </ul>
-            </Takeaway>
+            <Takeaway
+              items={[
+                {
+                  label: "No more dead ends:",
+                  text: "Status is now a full landing page.",
+                },
+                { label: "Shelters have a home", text: "in Stations & Stops." },
+                {
+                  label: "The route finder comes first",
+                  text: "on Home and Trip Planning.",
+                },
+              ]}
+              textColor="text-nj-transit-orange"
+              borderColor="border-nj-transit-orange"
+              bgColor="bg-nj-transit-orange/10"
+            />
 
             <SubTitle color="orange">Usability Tasks</SubTitle>
             <DataTable
@@ -936,17 +1003,28 @@ export default function NJTransit() {
             <TableCaption number={5} credit="Created by the team">
               Tasks covering the main flow and edge cases.
             </TableCaption>
-            {FIGMA_PROTOTYPE_URL && (
-              <a
-                href={FIGMA_PROTOTYPE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${body} ${THEME.orange.text} underline`}
-              >
-                Explore the mid-fi prototype in Figma, from planning a trip to
-                checkout
-              </a>
-            )}
+            <div id="prototype" className="flex flex-col gap-y-4 scroll-mt-24">
+              <SubTitle color="orange">Interactive Prototype</SubTitle>
+              <p className={body}>
+                Try the four tasks yourself, starting from the route finder on
+                the home page.
+              </p>
+              {FIGMA_EMBED_SRC ? (
+                <iframe
+                  className="w-full h-[40rem] rounded-xl border-2 border-slate-200"
+                  title="Embedded NJ Transit mid-fidelity Figma prototype"
+                  src={FIGMA_EMBED_SRC}
+                  allowFullScreen
+                />
+              ) : (
+                <div className="w-full h-[40rem] bg-gray-100 rounded-xl" />
+              )}
+              <p className={`${interBody.className} text-lg text-gray-600`}>
+                <span className={interBold.className}>Figure 8.</span>{" "}
+                Interactive mid-fidelity prototype in Figma.{" "}
+                <span className="italic">(Created by the team)</span>
+              </p>
+            </div>
           </div>
 
           {/* ============ TAKEAWAYS ============ */}
@@ -955,13 +1033,19 @@ export default function NJTransit() {
 
             <SubTitle color="blue">Delivery</SubTitle>
             <p className={body}>
-              We presented the redesign to our class and instructor as a
-              stakeholder pitch, leading with the rider problem and the evidence
-              behind each change.
+              We presented the mid-fidelity redesign to our class and instructor
+              as a stakeholder pitch, leading with the rider problem and the
+              evidence behind each change. The project ended at mid-fi, so the
+              designs serve as a research-backed blueprint for a high-fidelity
+              version.
             </p>
 
             <SubTitle color="magenta">Next Steps</SubTitle>
             <ul className={`${body} list-disc ml-12 flex flex-col gap-y-2`}>
+              <li>
+                <Hl color="magenta">Take the design to high fidelity</Hl>,
+                applying NJ Transit’s visual brand
+              </li>
               <li>
                 <Hl color="magenta">Connect checkout</Hl> to NJ Transit’s ticket
                 system
@@ -983,21 +1067,25 @@ export default function NJTransit() {
             <ul className={`${body} list-disc ml-12 flex flex-col gap-y-2`}>
               <li>
                 <Hl color="orange">
-                  Low agreement can mean a labeling problem
-                </Hl>
-                , not a structural one.
+                  Each method answers a different question.
+                </Hl>{" "}
+                A card sort shows how people group information; a tree test
+                shows where an existing structure breaks. Together they told us
+                both what to build and what to fix.
               </li>
               <li>
-                <Hl color="orange">Check the raw data</Hl>, not just the tool’s
-                summary.
+                <Hl color="orange">
+                  People don’t think in an organization’s terms.
+                </Hl>{" "}
+                In interviews and studies, riders described tasks in their own
+                words. The same pick-up service was a “service” to some and an
+                “accessibility” topic to others.
               </li>
               <li>
-                <Hl color="orange">Redundancy can be a feature</Hl> when it
-                matches where people look.
-              </li>
-              <li>
-                <Hl color="orange">Research makes design decisions stronger</Hl>
-                : every tab here traces back to something riders did.
+                <Hl color="orange">
+                  Research makes design decisions stronger.
+                </Hl>{" "}
+                Every tab in this redesign traces back to something riders did.
               </li>
             </ul>
           </div>

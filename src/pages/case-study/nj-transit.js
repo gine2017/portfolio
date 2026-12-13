@@ -424,13 +424,16 @@ export default function NJTransit() {
       title: "One Flow From Search to Ticket",
       color: "orange",
       img: IMG.searchToTicket,
-      figure: 1,
+      figure: 2,
+      caption:
+        "Suggested routes: riders compare options side by side, with a route map and a “Buy this ticket” button on each route.",
       text: (
         <>
           Riders search once,{" "}
           <Hl color="orange">compare routes side by side</Hl>, and buy a ticket
-          without leaving the site. <Hl color="orange">6 of 8 testers</Hl>{" "}
-          couldn’t find ticketing on the current site.
+          without leaving the site (Figure 2).{" "}
+          <Hl color="orange">6 of 8 testers</Hl> couldn’t find ticketing on the
+          current site.
         </>
       ),
     },
@@ -438,13 +441,15 @@ export default function NJTransit() {
       title: "Navigation Riders Can Read",
       color: "magenta",
       img: IMG.navigation,
-      figure: 2,
+      figure: 3,
+      caption:
+        "The new home page. Notice the seven task-based tabs in place of the old Services menu, and the route finder front and center.",
       text: (
         <>
           The catch-all <Hl color="magenta">Services</Hl> menu is gone. Each tab
           is a group riders created in the card sort, and each opens a{" "}
           <Hl color="magenta">full landing page</Hl> instead of a hidden
-          dropdown.
+          dropdown (Figure 3).
         </>
       ),
     },
@@ -452,12 +457,14 @@ export default function NJTransit() {
       title: "Information Where Riders Look",
       color: "blue",
       img: IMG.infoWhereRidersLook,
-      figure: 3,
+      figure: 4,
+      caption:
+        "The Status page, now the home for live alerts plus Stations & Stops, where riders looked first in testing.",
       text: (
         <>
           Stations and stops sit under <Hl>Status</Hl>, and <Hl>Access Link</Hl>{" "}
-          appears on three pages. Items placed in two branches had the{" "}
-          <Hl>highest success (93%)</Hl> in our tree test.
+          appears on three pages (Figure 4). Items placed in two branches had
+          the <Hl>highest success (93%)</Hl> in our tree test.
         </>
       ),
     },
@@ -466,7 +473,7 @@ export default function NJTransit() {
   return (
     <>
       <Head>
-        <title>NJ Transit Redesign Case Study</title>
+        <title>From Trip Plan to Ticket: NJ Transit Case Study</title>
       </Head>
       {width <= 767 ? <MobileNav updateContent={updateContent} /> : <Navbar />}
 
@@ -489,7 +496,7 @@ export default function NJTransit() {
           <h1
             className={`flex justify-center text-center text-nj-transit-blue ${darkerGrotesqueTitle.className} text-6xl`}
           >
-            NJ Transit Website Redesign
+            From Trip Plan to Ticket: Redesigning NJ Transit’s Website
           </h1>
 
           {/* ============ TL;DR ============ */}
@@ -515,7 +522,7 @@ export default function NJTransit() {
           <div className={wrap}>
             <Title title="Outcome" color="text-nj-transit-orange" />
             <p className={body}>
-              {`What you're seeing: the new home page and navigation, suggested routes, checkout, and the redesigned Status, Trip Planning and Accessibility pages.`}
+              {`What you're seeing (Figure 1): the new home page and navigation, suggested routes, checkout, and the redesigned Status, Trip Planning and Accessibility pages.`}
             </p>
             <a
               href="#prototype"
@@ -547,6 +554,12 @@ export default function NJTransit() {
                 </div>
               ))}
             </div>
+            <p className={`${interBody.className} text-lg text-gray-600`}>
+              <span className={interBold.className}>Figure 1.</span>{" "}
+              Mid-fidelity screens, ordered the way a rider moves through the
+              site: home, suggested routes, checkout, then Status.{" "}
+              <span className="italic">(Created by the team)</span>
+            </p>
           </div>
 
           <div className={wrap}>
@@ -573,9 +586,10 @@ export default function NJTransit() {
                 to a ticket.
               </p>
               <p className={body}>
-                Finding a ride and buying a ticket live in different places,
-                route tools are split across <Hl>three products</Hl>, and labels
-                like <Hl>Services</Hl> don’t say what’s inside.
+                On the current site (NJ TRANSIT, n.d.), finding a ride and
+                buying a ticket live in different places, route tools are split
+                across <Hl>three products</Hl>, and labels like{" "}
+                <Hl>Services</Hl> don’t say what’s inside.
               </p>
             </div>
             <div className="flex flex-col gap-y-8 flex-1">
@@ -661,9 +675,18 @@ export default function NJTransit() {
                     <div className="w-full aspect-video bg-gray-100 rounded-xl" />
                   )}
                   <p
-                    className={`${interBody.className} italic text-xl mb-4 text-center`}
+                    className={`${interBody.className} text-lg text-gray-600 mt-3`}
                   >
-                    Figure {s.figure} · Click on the image to enlarge
+                    <span className={interBold.className}>
+                      Figure {s.figure}.
+                    </span>{" "}
+                    {s.caption}{" "}
+                    <span className="italic">(Created by the team)</span>
+                  </p>
+                  <p
+                    className={`${interBody.className} italic text-md text-center mb-4`}
+                  >
+                    Click on the image to enlarge
                   </p>
                 </div>
               );
@@ -725,6 +748,11 @@ export default function NJTransit() {
               color="text-nj-transit-blue"
               id="research"
             />
+            <p
+              className={`${interBody.className} text-lg italic text-gray-600`}
+            >
+              All participants gave consent to take part in our studies.
+            </p>
 
             <SubTitle color="blue">Initial Usability Testing</SubTitle>
             <p className={body}>
@@ -751,8 +779,9 @@ export default function NJTransit() {
 
             <SubTitle color="blue">Open Card Sort</SubTitle>
             <p className={body}>
-              Riders sorted NJ Transit’s own labels into groups they named
-              themselves. We piloted it first to make sure the setup was clear.
+              Using UX Metrics (UX Metrics, n.d.), riders sorted NJ Transit’s
+              own labels into groups they named themselves. We piloted it first
+              to make sure the setup was clear.
             </p>
             <div className={statsWrap}>
               <Stats
@@ -764,7 +793,7 @@ export default function NJTransit() {
               The tool scored agreement at just 19%, but that was{" "}
               <Hl>wording, not thinking</Hl>: “Ticketing” and “Tickets & Fares”
               counted as different groups. Merging synonyms revealed{" "}
-              <Hl>seven clear groups</Hl> (Table 1).
+              <Hl>seven clear groups</Hl> (Table 1, Figure 5).
             </p>
             <DataTable
               headers={["Group riders formed", "Example cards", "Cohesion"]}
@@ -781,7 +810,7 @@ export default function NJTransit() {
             <Figure
               src={IMG.cardSortMatrix}
               alt="Card sort similarity matrix grouped by cluster"
-              number={4}
+              number={5}
               caption="Similarity matrix grouped by cluster. Dark blocks are groups riders agreed on."
             />
             <Takeaway
@@ -799,9 +828,9 @@ export default function NJTransit() {
 
             <SubTitle color="blue">Tree Test</SubTitle>
             <p className={body}>
-              Riders navigated a text-only version of the current site to
-              complete 8 realistic tasks, like checking whether Trenton
-              station’s elevators are running.
+              In UX Metrics (UX Metrics, n.d.), riders navigated a text-only
+              version of the current site to complete 8 realistic tasks, like
+              checking whether Trenton station’s elevators are running.
             </p>
             <div className={statsWrap}>
               <Stats
@@ -812,7 +841,8 @@ export default function NJTransit() {
             <p className={body}>
               The 50% average hid a split:{" "}
               <Hl>transactional tasks worked (80–93%)</Hl>,{" "}
-              <Hl color="magenta">informational tasks failed (20–40%)</Hl>.
+              <Hl color="magenta">informational tasks failed (20–40%)</Hl>{" "}
+              (Table 2). The best task, Elevator Status, showed why (Figure 6).
             </p>
             <DataTable
               headers={["Task", "Success", "Direct"]}
@@ -830,7 +860,7 @@ export default function NJTransit() {
             <Figure
               src={IMG.treeTestElevator}
               alt="Tree test results for the Elevator Status task"
-              number={5}
+              number={6}
               caption="Elevator Status, the best task: riders found it through two different branches."
             />
             <Takeaway
@@ -854,6 +884,10 @@ export default function NJTransit() {
             />
 
             <SubTitle color="blue">Connecting the Two Studies</SubTitle>
+            <p className={body}>
+              As Table 3 shows, each design decision had evidence from both
+              studies behind it.
+            </p>
             <DataTable
               headers={["Card sort", "Tree test", "Decision"]}
               rows={THROUGH_LINE.map((r) => [
@@ -890,10 +924,13 @@ export default function NJTransit() {
                 first level of About Us.
               </li>
             </ul>
+            <p className={body}>
+              The result is the proposed site map in Figure 7.
+            </p>
             <Figure
               src={IMG.siteMap}
               alt="Proposed NJ Transit site map"
-              number={6}
+              number={7}
               caption="Proposed site map. Services is gone, and Access Link and Elevator Status appear in more than one branch."
               credit="Created by the team"
             />
@@ -902,7 +939,7 @@ export default function NJTransit() {
             <p className={body}>
               We sketched 7 pages and tested them with{" "}
               <Hl color="magenta">5 riders</Hl> on{" "}
-              <Hl color="magenta">8 tasks</Hl>.
+              <Hl color="magenta">8 tasks</Hl> (Figure 8).
             </p>
           </div>
           {PAPER_PROTOTYPE.length > 0 &&
@@ -911,6 +948,13 @@ export default function NJTransit() {
             ) : (
               <Slider sliderData={createImageArray(PAPER_PROTOTYPE)} />
             ))}
+          <p className={`${wrap} ${interBody.className} text-lg text-gray-600`}>
+            <span>
+              <span className={interBold.className}>Figure 8.</span> Paper
+              prototype screens, swapped by hand as riders “clicked” through.{" "}
+              <span className="italic">(Created by the team)</span>
+            </span>
+          </p>
           <div className={wrap}>
             <div className={statsWrap}>
               <Stats statsArray={PAPER_STATS} color="text-nj-transit-magenta" />
@@ -943,7 +987,8 @@ export default function NJTransit() {
             <SubTitle color="orange">Mid-Fidelity Prototype</SubTitle>
             <p className={body}>
               The mid-fi fixed what paper testing left broken, through{" "}
-              <Hl color="orange">eight changes</Hl>:
+              <Hl color="orange">eight changes</Hl> (Table 4). Checkout now
+              keeps the rider’s route (Figure 9).
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {EIGHT_CHANGES.map(([title, desc], i) => (
@@ -967,7 +1012,7 @@ export default function NJTransit() {
             <Figure
               src={IMG.midFiFlow}
               alt="On-site checkout screen"
-              number={7}
+              number={9}
               caption="On-site checkout keeps the rider’s chosen route, so they never re-enter their trip."
               credit="Created by the team"
             />
@@ -989,6 +1034,10 @@ export default function NJTransit() {
             />
 
             <SubTitle color="orange">Usability Tasks</SubTitle>
+            <p className={body}>
+              We wrote four tasks to cover the main flow and edge cases (Table
+              5).
+            </p>
             <DataTable
               color="orange"
               headers={["Task", "Scenario", "Tests"]}
@@ -1006,8 +1055,8 @@ export default function NJTransit() {
             <div id="prototype" className="flex flex-col gap-y-4 scroll-mt-24">
               <SubTitle color="orange">Interactive Prototype</SubTitle>
               <p className={body}>
-                Try the four tasks yourself, starting from the route finder on
-                the home page.
+                Try the four tasks yourself in Figure 10, starting from the
+                route finder on the home page.
               </p>
               {FIGMA_EMBED_SRC ? (
                 <iframe
@@ -1020,7 +1069,7 @@ export default function NJTransit() {
                 <div className="w-full h-[40rem] bg-gray-100 rounded-xl" />
               )}
               <p className={`${interBody.className} text-lg text-gray-600`}>
-                <span className={interBold.className}>Figure 8.</span>{" "}
+                <span className={interBold.className}>Figure 10.</span>{" "}
                 Interactive mid-fidelity prototype in Figma.{" "}
                 <span className="italic">(Created by the team)</span>
               </p>
@@ -1037,7 +1086,7 @@ export default function NJTransit() {
               as a stakeholder pitch, leading with the rider problem and the
               evidence behind each change. The project ended at mid-fi, so the
               designs serve as a research-backed blueprint for a high-fidelity
-              version.
+              version. Feedback from our classmates was overall positive.
             </p>
 
             <SubTitle color="magenta">Next Steps</SubTitle>
@@ -1086,6 +1135,38 @@ export default function NJTransit() {
                   Research makes design decisions stronger.
                 </Hl>{" "}
                 Every tab in this redesign traces back to something riders did.
+              </li>
+            </ul>
+          </div>
+
+          {/* ============ REFERENCES (APA) ============ */}
+          <div className={wrap}>
+            <Title title="References" color="text-nj-transit-blue" />
+            <ul
+              className={`${interBody.className} text-xl leading-relaxed flex flex-col gap-y-4`}
+            >
+              <li className="pl-8 -indent-8">
+                NJ TRANSIT. (n.d.). <i>NJ TRANSIT</i>. Retrieved December 12,
+                2026, from{" "}
+                <a
+                  href="https://www.njtransit.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  https://www.njtransit.com
+                </a>
+              </li>
+              <li className="pl-8 -indent-8">
+                UX Metrics. (n.d.). <i>UX Metrics</i> [Computer software].{" "}
+                <a
+                  href="https://www.uxmetrics.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  https://www.uxmetrics.com
+                </a>
               </li>
             </ul>
           </div>

@@ -188,9 +188,9 @@ export default function About() {
                     <span className={` ${interBold.className}`}>
                       User-Centric Thinking:{" "}
                     </span>
-                    Understanding the end user's needs and creating solutions
-                    that provide a positive user experience is crucial in both
-                    fields.
+                    Understanding the end user&apos;s needs and creating
+                    solutions that provide a positive user experience is crucial
+                    in both fields.
                   </li>
                   <li className="mb-2">
                     <span className={` ${interBold.className}`}>
